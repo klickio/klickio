@@ -34,8 +34,11 @@ footer{text-align:center;padding:30px;background:white;color:#718077}
 @media(max-width:600px){header{padding:18px}.search{flex-direction:column}.hero{padding:45px 15px}}
 </style>
 </head>
-<body>
-<header>
+  <body>
+<div id="holiday-banner" class="holiday-banner" style="display:none;">
+  <h2 id="holiday-title"></h2>
+  <p id="holiday-description"></p>
+</div><header>
 <div class="logo">Klickio</div>
 <div class="controls">
 <label for="country">Land:</label>
@@ -169,7 +172,52 @@ document.querySelectorAll(".card").forEach(card=>{
 card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
 });
 }
-updateCurrency();
+  function updateHoliday() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+
+  let holiday = null;
+
+  if (month === 12 && day >= 1 && day <= 26) {
+    holiday = {
+      title: "🎄 Christmas Shopping",
+      description: "Discover gifts, decorations and festive favourites!"
+    };
+  } else if (month === 2 && day >= 1 && day <= 14) {
+    holiday = {
+      title: "❤️ Valentine's Day",
+      description: "Find thoughtful gifts for someone special!"
+    };
+  } else if (month === 10 && day >= 1 && day <= 31) {
+    holiday = {
+      title: "🎃 Halloween Shopping",
+      description: "Discover costumes, decorations and spooky favourites!"
+    };
+  } else if (month === 11) {
+    holiday = {
+      title: "🛍️ Black Friday",
+      description: "Explore great shopping finds and seasonal favourites!"
+    };
+  } else if (month === 4 && day >= 1 && day <= 30) {
+    holiday = {
+      title: "🐣 Easter Shopping",
+      description: "Discover spring decorations, gifts and Easter favourites!"
+    };
+  }
+
+  const banner = document.getElementById("holiday-banner");
+
+  if (holiday && banner) {
+    document.getElementById("holiday-title").textContent = holiday.title;
+    document.getElementById("holiday-description").textContent = holiday.description;
+    banner.style.display = "block";
+  }
+}
+
+updateHoliday();
+  updateCurrency();
 </script>
 </body>
 </html>
