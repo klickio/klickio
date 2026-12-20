@@ -544,8 +544,10 @@ function updateHoliday() {
   banner.style.display = "none";
 }
 }
-updateHoliday();
+window.addEventListener("load", () => {
+  updateHoliday();
   updateCurrency();
+});
 </script>
 </body>
 </html>
