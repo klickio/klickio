@@ -112,6 +112,23 @@ body.theme-fathersday .holiday-banner {
     transform: translateY(110vh) rotate(360deg);
   }
 }
+/* SNÖFALL PÅ KLICKIO */
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: snowfall linear forwards;
+  text-shadow: 0 0 5px #999;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
 </style>
 </head>
   <body>
