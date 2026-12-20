@@ -272,7 +272,34 @@ document.querySelectorAll(".card").forEach(card=>{
 card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
 });
 }
-  
+/* AUTOMATISKT SNÖFALL */
+let snowInterval = null;
+
+function startSnowfall() {
+  if (snowInterval) return;
+
+  snowInterval = setInterval(() => {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+    snow.style.opacity = 0.4 + Math.random() * 0.6;
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+      snow.remove();
+    }, 8000);
+  }, 250);
+}
+
+function stopSnowfall() {
+  clearInterval(snowInterval);
+  snowInterval = null;
+  document.querySelectorAll(".snowflake").forEach(snow => snow.remove());
+}  
 function updateHoliday() {
   const today = new Date();
   const year = today.getFullYear();
@@ -392,16 +419,24 @@ function updateHoliday() {
     "theme-mothersday",
     "theme-fathersday"
   );
-
   if (holiday && banner) {
-    document.body.classList.add("theme-" + holiday.theme);
-    document.getElementById("holiday-title").textContent = holiday.title;
-    document.getElementById("holiday-description").textContent = holiday.description;
-    banner.style.display = "block";
-  } else if (banner) {
-    banner.style.display = "none";
+  if (holiday.theme === "christmas") {
+    startSnowfall();
+  } else {
+    stopSnowfall();
   }
+
+  document.body.classList.add("theme-" + holiday.theme);
+  document.getElementById("holiday-title").textContent = holiday.title;
+  document.getElementById("holiday-description").textContent = holiday.description;
+  banner.style.display = "block";
+
+} else if (banner) {
+  stopSnowfall();
+  banner.style.display = "none";
 }
+}
+updateHoliday();
 updateHoliday();
   updateCurrency();
 </script>
