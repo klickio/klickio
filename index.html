@@ -190,11 +190,6 @@ body.theme-fathersday .holiday-banner {
 <p>Explore wireless audio products.</p>
 <div class="price" data-price="799">799 kr</div>
 <p class="note">Example price – not a current offer.</p>
-<button onclick="showComparison('headphones')">Compare prices</button>
-</div>
-<p>Explore wireless audio products.</p>
-<div class="price" data-price="799">799 kr</div>
-<p class="note">Example price – not a current offer.</p>
 </div>
 <div class="card" data-category="electronics">
 <div class="product-image">📱</div>
@@ -254,7 +249,7 @@ function updateCurrency(){
 const selected = currencies[country.value];
 currencyLabel.textContent = selected.code;
 countryLabel.textContent = "Prices shown in " + selected.code;
-document.querySelectorAll(".price").forEach(price=>{
+document.querySelectorAll(".price[data-price]").forEach(price=>{
 const amount = Number(price.dataset.price);
 price.textContent = new Intl.NumberFormat(selected.locale,{
 style:"currency",
