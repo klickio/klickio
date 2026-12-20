@@ -179,10 +179,19 @@ body.theme-fathersday .holiday-banner {
 </div>
   <div id="holiday-products" class="products" style="display:none;">
 </div>
+<section id="comparison-section" style="display:none;">
+  <h2>Compare prices</h2>
+  <div id="comparison-results"></div>
+</section>
 <div class="products" id="products">
 <div class="card" data-category="electronics">
 <div class="product-image">🎧</div>
 <h3>Wireless headphones</h3>
+<p>Explore wireless audio products.</p>
+<div class="price" data-price="799">799 kr</div>
+<p class="note">Example price – not a current offer.</p>
+<button onclick="showComparison('headphones')">Compare prices</button>
+</div>
 <p>Explore wireless audio products.</p>
 <div class="price" data-price="799">799 kr</div>
 <p class="note">Example price – not a current offer.</p>
@@ -340,6 +349,57 @@ function showHolidayProducts(holiday, countryCode) {
   holidayArea.style.display = "grid";
   normalArea.style.display = "none";
 }
+const comparisonProducts = {
+  headphones: {
+    name: "Wireless Headphones",
+    stores: [
+      {
+        name: "Store A",
+        price: 79.99,
+        currency: "USD",
+        link: "#"
+      },
+      {
+        name: "Store B",
+        price: 74.99,
+        currency: "USD",
+        link: "#"
+      },
+      {
+        name: "Store C",
+        price: 69.99,
+        currency: "USD",
+        link: "#"
+      }
+    ]
+  }
+};
+function showComparison(productKey) {
+  const section = document.getElementById("comparison-section");
+  const results = document.getElementById("comparison-results");
+  const product = comparisonProducts[productKey];
+
+  if (!section || !results || !product) return;
+
+  results.innerHTML = `
+    <h3>${product.name}</h3>
+    ${product.stores.map(store => `
+      <div class="card">
+        <h3>${store.name}</h3>
+        <p class="price">
+          ${new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: store.currency
+          }).format(store.price)}
+        </p>
+        <p class="note">Example price – not a current offer.</p>
+      </div>
+    `).join("")}
+  `;
+
+  section.style.display = "block";
+}
+
 function updateHoliday() {
   const today = new Date();
   const year = today.getFullYear();
