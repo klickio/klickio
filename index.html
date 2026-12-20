@@ -333,8 +333,8 @@ function showHolidayProducts(holiday, countryCode) {
       <div class="product-image">${product.emoji}</div>
       <h3>${product.name}</h3>
       <p>${product.description}</p>
-      <div class="price">${new Intl.NumberFormat(
-        currencies[countryCode].locale,
+<div class="price" data-price="${product.price}">${new Intl.NumberFormat(
+  currencies[countryCode].locale,
         {style:"currency", currency:currencies[countryCode].code, maximumFractionDigits:0}
       ).format(product.price)}</div>
       <p class="note">Example price – not a current offer.</p>
