@@ -247,6 +247,7 @@ const countryLabel = document.getElementById("countryLabel");
 
 function updateCurrency(){
 const selected = currencies[country.value];
+console.log("Land:", country.value, "Valuta:", selected);
 currencyLabel.textContent = selected.code;
 countryLabel.textContent = "Prices shown in " + selected.code;
 document.querySelectorAll(".price[data-price]").forEach(price=>{
