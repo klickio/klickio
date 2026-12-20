@@ -177,6 +177,8 @@ body.theme-fathersday .holiday-banner {
 <h2>Popular products</h2>
 <span id="countryLabel">Prices shown in SEK</span>
 </div>
+  <div id="holiday-products" class="products" style="display:none;">
+</div>
 <div class="products" id="products">
 <div class="card" data-category="electronics">
 <div class="product-image">🎧</div>
@@ -300,6 +302,44 @@ function stopSnowfall() {
   snowInterval = null;
   document.querySelectorAll(".snowflake").forEach(snow => snow.remove());
 }  
+const holidayProducts = {
+  christmas: {
+    SE: [
+      {emoji:"🎄", name:"Julgran", description:"Julgranar och juldekorationer", price:499},
+      {emoji:"💡", name:"Julbelysning", description:"Ljusslingor och adventsbelysning", price:199},
+      {emoji:"🎁", name:"Julklappar", description:"Presenter till familj och vänner", price:299}
+    ],
+    US: [
+      {emoji:"🎄", name:"Christmas Tree", description:"Christmas trees and decorations", price:59},
+      {emoji:"💡", name:"Christmas Lights", description:"Festive lights for your home", price:25},
+      {emoji:"🎁", name:"Christmas Gifts", description:"Gifts for family and friends", price:35}
+    ]
+  }
+};
+
+function showHolidayProducts(holiday, countryCode) {
+  const holidayArea = document.getElementById("holiday-products");
+  const normalArea = document.getElementById("products");
+  const products = holidayProducts[holiday]?.[countryCode];
+
+  if (!holidayArea || !normalArea || !products) return;
+
+  holidayArea.innerHTML = products.map(product => `
+    <div class="card">
+      <div class="product-image">${product.emoji}</div>
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <div class="price">${new Intl.NumberFormat(
+        currencies[countryCode].locale,
+        {style:"currency", currency:currencies[countryCode].code, maximumFractionDigits:0}
+      ).format(product.price)}</div>
+      <p class="note">Example price – not a current offer.</p>
+    </div>
+  `).join("");
+
+  holidayArea.style.display = "grid";
+  normalArea.style.display = "none";
+}
 function updateHoliday() {
   const today = new Date();
   const year = today.getFullYear();
@@ -407,6 +447,19 @@ function updateHoliday() {
     };
   }
 
+  const holidayArea = document.getElementById("holiday-products");
+  const normalArea = document.getElementById("products");
+
+  if (
+    holiday &&
+    holiday.theme === "christmas" &&
+    holidayProducts.christmas[countryCode]
+  ) {
+    showHolidayProducts("christmas", countryCode);
+  } else {
+    if (holidayArea) holidayArea.style.display = "none";
+    if (normalArea) normalArea.style.display = "grid";
+  }
   const banner = document.getElementById("holiday-banner");
 
   document.body.classList.remove(
@@ -436,7 +489,6 @@ function updateHoliday() {
   banner.style.display = "none";
 }
 }
-updateHoliday();
 updateHoliday();
   updateCurrency();
 </script>
